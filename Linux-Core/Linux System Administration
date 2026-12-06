@@ -1,0 +1,271 @@
+Perfect. For your repository, don't make these files command dumps. Start with a small definition, then the important commands, then where we use them. That is enough for revision and interviews.
+
+System & Hardware Commands
+What are System & Hardware Commands?
+System and hardware commands are used to gather information about the operating system, CPU, memory, disks, and overall server health.
+These commands are mainly used by Linux administrators and DevOps engineers for troubleshooting and monitoring servers.
+
+Common Commands
+Check Hostname
+hostname
+
+Displays the server name.
+Check OS Details
+cat /etc/os-release
+
+Displays Linux distribution information.
+Check Kernel Version
+uname -r
+
+Displays Linux kernel version.
+Check CPU Information
+lscpu
+
+Displays CPU details.
+Check Memory Information
+free -m
+
+Displays RAM usage.
+Check Disk Usage
+df -h
+
+Displays filesystem disk usage.
+Check Block Devices
+lsblk
+
+Displays disks and partitions.
+Check Server Uptime
+uptime
+
+Displays server running time and load.
+
+Where Do We Use Them?
+Server health checks
+Troubleshooting
+Resource monitoring
+Capacity planning
+-----------------------------
+File Commands
+What are File Commands?
+File commands are used to create, view, modify, copy, move, and delete files and directories.
+
+Common Commands
+Current Directory
+pwd
+
+List Files
+ls
+
+Create File
+touch file.txt
+
+Create Directory
+mkdir test
+
+Remove File
+rm file.txt
+
+Remove Directory
+rm -r folder
+
+Display File Content
+cat file.txt
+
+First 10 Lines
+head file.txt
+
+Last 10 Lines
+tail file.txt
+
+Where Do We Use Them?
+Used daily for file management on Linux servers.
+-------------------------------------------------
+VI Editor, CP & MV Commands
+What is VI Editor?
+VI/VIM is a text editor used to create and edit files directly from the terminal.
+
+Important Modes
+Command Mode
+
+Default mode for navigation.
+Insert Mode
+Press:
+i
+
+Used for editing.
+Save and Exit
+:wq
+
+Exit Without Saving
+:q!
+
+Copy Command
+Copy File
+cp file1 file2
+
+Copy Directory
+cp -r dir1 dir2
+
+Move Command
+Rename File
+mv old.txt new.txt
+
+Move File
+mv file.txt /tmp
+
+Where Do We Use Them?
+Used to edit configuration files and manage application files.
+---------------------------------------------------------------
+WC, User, Group & Permission Commands
+What are User and Permission Commands?
+
+These commands are used to manage users, groups, and access permissions in Linux.
+
+WC Command
+Count Lines
+wc -l file.txt
+
+Count Words
+wc -w file.txt
+
+Count Characters
+wc -m file.txt
+
+User Management
+Create User
+useradd praveen
+
+Set Password
+passwd praveen
+
+Delete User
+userdel praveen
+
+Group Management
+Create Group
+groupadd devops
+
+Delete Group
+groupdel devops
+
+Permission Commands
+Change Permissions
+chmod 755 file.sh
+
+Change Owner
+chown ec2-user file.sh
+
+Where Do We Use Them?
+Used for access control and security management.
+------------------------------------------------------------------------
+Owner & Search Commands
+What are Search Commands?
+Search commands help locate files, directories, and text in Linux systems.
+
+Find Command
+Search File
+find / -name file.txt
+
+Locate Command
+Search Quickly
+locate file.txt
+
+Used when the exact path is unknown.
+Grep Command
+
+GREP = Global Regular Expression Print
+Used to search text inside files.
+
+Search Word
+grep nginx file.txt
+
+Ignore Case
+grep -i nginx file.txt
+
+Which Command
+which java
+Displays command location.
+
+Where Do We Use Them?
+Used in troubleshooting and log analysis.
+-------------------------------------------------------------------------------------
+ZIP, UNZIP, WGET & SYSTEMCTL Commands
+
+What are These Commands?
+These commands are used for file compression, downloading files, and managing services.
+
+TAR Command
+Extract Tar File
+tar -xvf file.tar
+
+Extract Tar GZ File
+tar -zxvf file.tar.gz
+
+Meaning of XVF
+X = Extract
+V = Verbose
+F = File
+
+WGET Command
+Used to download files from the internet.
+
+Example:
+wget https://example.com/file.zip
+
+SYSTEMCTL Command
+Used for managing services.
+
+Start Service
+systemctl start nginx
+
+Stop Service
+systemctl stop nginx
+
+Restart Service
+systemctl restart nginx
+
+Service Status
+systemctl status nginx
+
+Enable Service
+systemctl enable nginx
+
+Used to start the service automatically after server reboot.
+
+Where Do We Use Them?
+Downloading packages
+Installing applications
+Managing Linux services
+-------------------------------------------------------------
+Linux Important Commands & Tips
+Important Tips
+
+Hostname = Server Name
+Used to identify the server.
+
+Locate
+Used when we don't know the file location.
+
+Grep
+Used for filtering logs and searching text.
+
+Wget
+Used for downloading installation packages.
+
+Systemctl Enable
+Makes a service start automatically after reboot.
+
+Example:
+systemctl enable nginx
+
+DevOps Reality
+Most DevOps tools run on Linux:
+
+Jenkins
+Docker
+Kubernetes
+Nexus
+SonarQube
+Terraform Agents
+
+Therefore Linux is one of the most important skills for a DevOps Engineer.
