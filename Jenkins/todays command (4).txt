@@ -1,0 +1,67 @@
+1  yum install docker -y
+
+    2  systemctl status docker
+
+    3  systemctl start docker
+
+    4  systemctl enable docker
+
+    5  systemctl status docker
+
+    6  docker images
+
+    7  docker pull shaikmustafa/dm
+
+    8  docker images
+
+    9  docker image inspect shaikmustafa/dm:latest
+
+   10  vim app.py
+
+   11  python3 app.py
+
+   12  pip install flask
+
+   13  yum install python-pip -y
+
+   14  pip install flask
+
+   15  python3 app.py
+
+   16  vim app.py
+
+   17  python3 app.py
+
+   18  docker run -d  --name first-cont -p 1111:80  shaikmustafa/dm:latest
+
+   19  docker ps
+
+   20  docker run   --name second-cont -p 1112:80  shaikmustafa/dm:latest
+
+   21  docker ps
+
+   22  docker pull shaikmustafa/cycle
+
+   23  docker images
+
+   24  docker run -d --name cont2 -p 1113:80   shaikmustafa/cycle:latest
+
+   25  docker ps
+
+   26  docker run -d --name cont3 -p 1114:80 shaikmustafa/mygame:latest
+
+   27  docker ps
+
+   28  docker stop cont3
+
+   29  docker ps
+
+   30  docker stop cont3
+
+   31  docker start cont3
+
+   32  docker ps
+
+   33  docker ps -a
+
+   34  history
