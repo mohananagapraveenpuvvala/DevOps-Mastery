@@ -1,0 +1,389 @@
+Terraform
+What is Terraform?
+Terraform is an Infrastructure as Code (IaC) tool developed by HashiCorp.
+It allows us to create, update, and manage infrastructure using code instead of manually creating resources from the AWS Console.
+
+Why Terraform?
+Without Terraform:
+Login AWS
+Create VPC
+Create Subnet
+Create EC2
+Create Security Group
+
+Everything is manual.
+
+With Terraform:
+
+Write Code
+      ↓
+terraform apply
+      ↓
+Infrastructure Created
+
+Infrastructure becomes repeatable and automated.
+Infrastructure as Code (IaC)
+Infrastructure is managed through code.
+
+Example:
+EC2
+VPC
+Subnets
+Security Groups
+Load Balancers
+
+All can be created using code.
+
+Terraform Workflow
+Write Code
+     ↓
+terraform init
+     ↓
+terraform plan
+     ↓
+terraform apply
+     ↓
+Resources Created
+Terraform Architecture
+Terraform Code
+        ↓
+Provider
+        ↓
+Cloud Platform
+        ↓
+AWS Resources
+ 
+Providers
+What is a Provider?
+A Provider allows Terraform to communicate with cloud platforms.
+
+Examples:
+AWS
+Azure
+GCP
+GitHub
+Kubernetes
+
+Example:
+provider "aws" {
+  region = "eu-north-1"
+}
+
+Resources
+What is a Resource?
+A Resource is any infrastructure component managed by Terraform.
+
+Examples:
+EC2
+VPC
+Subnet
+Security Group
+S3
+
+Example:
+resource "aws_instance" "web" {
+  ami           = "ami-id"
+  instance_type = "t3.micro"
+}
+
+Terraform Commands
+Initialize Project
+terraform init
+Downloads required providers.
+
+Check Changes
+terraform plan
+Shows what Terraform will create, modify, or delete.
+
+Create Resources
+terraform apply
+Creates infrastructure.
+
+Delete Resources
+terraform destroy
+Deletes infrastructure.
+
+Validate Configuration
+terraform validate
+Checks syntax errors.
+
+Variables
+What are Variables?
+Variables make Terraform code reusable.
+
+Example:
+variable "instance_type" {
+  default = "t3.micro"
+}
+
+Usage:
+instance_type = var.instance_type
+Benefits
+Reusability
+Easier maintenance
+Environment-specific values
+Aliases
+
+What is Alias?
+Used when connecting to multiple providers or regions.
+
+Example:
+provider "aws" {
+  alias  = "virginia"
+  region = "us-east-1"
+}
+
+Real-Time Use
+Create resources in multiple AWS regions.
+
+Workspaces
+What are Workspaces?
+Workspaces allow a single Terraform configuration to manage multiple environments.
+
+Example:
+Dev
+Test
+UAT
+Prod
+
+Commands
+Create:
+terraform workspace new dev
+
+List:
+terraform workspace list
+
+Switch:
+terraform workspace select dev
+
+Count
+What is Count?
+Used to create multiple identical resources.
+
+Example:
+count = 3
+
+Creates:
+EC2-1
+EC2-2
+EC2-3
+
+For_Each
+What is For_Each?
+Used to create resources based on values.
+
+Example:
+for_each = toset(["dev","test","prod"])
+
+Creates resources using unique values.
+
+Lifecycle
+What is Lifecycle?
+Controls resource behavior during updates and deletion.
+
+Example:
+lifecycle {
+  prevent_destroy = true
+}
+Real-Time Use
+
+Prevents accidental deletion of production resources.
+
+Statefile Management
+What is Terraform Statefile?
+Terraform stores infrastructure information in:
+
+terraform.tfstate
+Statefile keeps track of resources created by Terraform.
+
+Important Point
+Without Statefile, Terraform doesn't know what resources it manages.
+
+Remote Backend
+Why Use Remote Backend?
+In teams, storing state locally is risky.
+
+Common Backend
+Amazon S3
+
+Benefits:
+Centralized state
+Team collaboration
+Backup
+Versioning
+S3 Backend Example
+backend "s3" {
+  bucket = "terraform-state"
+  key    = "prod.tfstate"
+  region = "eu-north-1"
+}
+ 
+Import
+What is Import?
+Used to bring existing AWS resources under Terraform management.
+
+Example:
+terraform import aws_instance.web i-123456
+Real-Time Use
+
+Managing manually created resources using Terraform.
+
+Terraformer
+What is Terraformer?
+Terraformer generates Terraform code from existing cloud resources.
+
+Benefit
+Converts manually created resources into Terraform code.
+
+Dynamic Blocks
+What are Dynamic Blocks?
+Used to generate repeated configuration blocks dynamically.
+
+Benefits
+Less code
+Reusability
+Easier management
+Parallelism
+
+What is Parallelism?
+Terraform creates multiple resources simultaneously whenever possible.
+
+Benefit
+Faster deployment.
+
+Example:
+EC2
+S3
+Security Group
+
+can be created together.
+
+Depends_On
+What is Depends_On?
+Creates explicit dependency between resources.
+
+Example:
+depends_on = [aws_vpc.main]
+Real-Time Use
+
+Create Subnet only after VPC creation.
+
+Provisioners
+What are Provisioners?
+Provisioners execute commands after resource creation.
+
+Types
+Local-Exec
+Runs command on local machine.
+
+local-exec
+Remote-Exec
+
+Runs command on remote server.
+remote-exec
+
+Real-Time Use
+Install packages automatically after EC2 creation.
+
+Modules
+What are Modules?
+Modules are reusable Terraform configurations.
+
+Example:
+EC2 Module
+VPC Module
+EKS Module
+Benefits
+Reusability
+Consistency
+Reduced code duplication
+
+Outputs
+What are Outputs?
+Outputs display important information after deployment.
+
+Example:
+output "public_ip" {
+  value = aws_instance.web.public_ip
+}
+
+Use Cases
+
+Display:
+Public IP
+Instance ID
+Load Balancer DNS
+S3 in AWS
+
+What is S3?
+Amazon S3 is an object storage service.
+
+Common Use Cases
+Terraform Statefiles
+Backups
+Artifacts
+Logs
+Static Websites
+
+VPC
+What is VPC?
+Virtual Private Cloud (VPC) is a logically isolated network in AWS.
+
+Resources like:
+
+EC2
+Load Balancers
+Databases
+are deployed inside a VPC.
+
+Real-Time Example
+VPC
+ ├── Public Subnet
+ │      └── Load Balancer
+ └── Private Subnet
+        ├── Application Server
+        └── Database
+
+EBS
+What is EBS?
+Elastic Block Store (EBS) is block-level storage for EC2 instances.
+
+Features
+Persistent Storage
+Snapshots
+High Performance
+Scalability
+Terms
+
+IOPS
+Input/Output Operations Per Second.
+Measures storage performance.
+
+Throughput
+Amount of data transferred per second.
+
+Important Interview Questions
+What is Terraform?
+Terraform is an Infrastructure as Code tool used to automate infrastructure provisioning.
+
+What is a Provider?
+A provider allows Terraform to communicate with cloud platforms.
+
+What is Statefile?
+A file that stores information about infrastructure managed by Terraform.
+
+Why do we use S3 Backend?
+For centralized and remote state management.
+
+Difference Between Count and For_Each?
+Count uses numbers.
+For_Each uses unique values.
+
+What is Depends_On?
+Used to create explicit dependencies between resources.
+
+What are Modules?
+Reusable Terraform configurations used to reduce code duplication.
+
+What is Terraform Import?
+Used to bring existing resources under Terraform management.
