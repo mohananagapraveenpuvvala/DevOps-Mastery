@@ -1,0 +1,33 @@
+* How many EKS clusters, namespaces, and worker nodes have you managed?
+
+* Explain your CI/CD pipeline from code commit to production deployment.
+
+* You mentioned 400 microservices and five environments. How do you maintain pipelines without duplicating code?
+
+* Your deployment pipeline is successful, but the deployed application is not accessible. How do you troubleshoot?
+
+* How do you authenticate Jenkins with AWS without storing permanent access keys?
+
+* Kubernetes pods are running, but the application is returning 502 errors. How do you troubleshoot end to end?
+
+* If a pod is in CrashLoopBackOff, which commands would you execute and how would you troubleshoot?
+
+* If a pod is running but not in a Ready state, what would you investigate?
+
+* How would you prevent one microservice from consuming excessive cluster resources?
+
+* How would you upgrade a production EKS cluster without application downtime?
+
+* Can you explain the Helm chart structure used in your current project?
+
+* Can you explain the Terraform repository structure used in your current project?
+
+* Terraform plan shows that a production RDS instance will be destroyed and recreated. What would you do?
+
+* How do you provision resources across multiple AWS accounts?
+
+* How do you manage dependencies between VPC, EKS, IAM, and other Terraform modules?
+
+* You mentioned reducing Docker image size by 70%. What was the original size and final size? What changes did you implement?
+
+* Have you faced any recent production issues? How did you troubleshoot them, and what preventive steps did you take?
