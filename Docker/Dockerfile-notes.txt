@@ -1,0 +1,13 @@
+Dockerfile Components
+
+FROM : used to define the base imagesex: Python, node, mysql, nginx
+EXPOSE : used to expose the container Portex: 80, 8080, 5000, 3000
+MAINTAINER : used to add author detailsex: mustafa, aruna, manikanta
+LABELS : used to add a description about our image
+COPY : used to copy the files from host to container, also it can’t support ulr’s
+ADD : used to copy the files from host to container, also it support ulr’s + ZIP FILES
+WORKDIR : used to set a default path for our container
+RUN : used to execute the commands while creating an image, we can use this component multiple times in our Dockerfile
+CMD : used to execute the commands when the container is created, we cant use this component multiple times
+ENTRYPOINT : used to execute the commands when the container is created, we cant use this component multiple times
+ENV : used to pass the variables inside the containers
