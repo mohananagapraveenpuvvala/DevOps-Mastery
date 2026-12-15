@@ -1,0 +1,480 @@
+Kubernetes
+What is Kubernetes?
+Kubernetes (K8s) is a container orchestration platform used to deploy, manage, scale, and monitor containerized applications.
+
+Docker creates containers.
+Kubernetes manages containers.
+
+Why Kubernetes?
+Managing a few containers is easy.
+Managing hundreds of containers across multiple servers becomes difficult.
+
+Kubernetes provides:
+Auto Healing
+Auto Scaling
+Load Balancing
+Rolling Updates
+Service Discovery
+Kubernetes Architecture
+
+Control Plane
+     │
+     ├── API Server
+     ├── Scheduler
+     ├── ETCD
+     └── Controller Manager
+ 
+Worker Node
+     │
+     ├── Kubelet
+     ├── Kube Proxy
+     └── Pods
+
+API Server
+Main entry point of the cluster.
+All requests pass through the API Server.
+
+ETCD
+Database of Kubernetes.
+Stores cluster information in Key-Value format.
+
+Scheduler
+Decides where Pods should be created.
+
+Controller Manager
+Maintains the desired state of the cluster.
+
+Kubelet
+Creates and manages Pods on worker nodes.
+
+Kube Proxy
+Handles networking inside the cluster.
+
+Cluster Types
+Self Managed
+You manage everything.
+
+Examples:
+Minikube
+Kubeadm
+KOPS
+KIND
+K3D
+Cloud Managed
+Cloud provider manages Control Plane.
+
+Examples:
+EKS
+AKS
+GKE
+
+Kubectl
+What is Kubectl?
+Kubectl is a command-line tool used to interact with Kubernetes clusters.
+
+Common Commands:
+kubectl get pods
+kubectl get nodes
+kubectl get svc
+kubectl get deployments
+
+Pods
+What is a Pod?
+Pod is the smallest deployable object in Kubernetes.
+
+A Pod contains one or more containers.
+Pod
+  ↓
+Container
+Pod Creation Methods
+Imperative
+
+kubectl run nginx --image=nginx
+Declarative
+Using YAML Manifest.
+
+Labels & Selectors
+Labels
+Labels are key-value pairs attached to Kubernetes resources.
+
+Example:
+labels:
+  app: nginx
+Selectors
+Used to identify matching resources.
+
+Real-Time Use
+Services use labels to find Pods.
+
+Services
+What is Service?
+A Service exposes applications running inside Pods.
+Pods are temporary.
+Services provide stable network access.
+
+ClusterIP
+Default Service type.
+Used for internal communication.
+
+Pod ↔ Service ↔ Pod
+NodePort
+Exposes application outside the cluster.
+
+Range:
+30000 - 32767
+
+LoadBalancer
+Used in cloud environments.
+Provides public access through a Load Balancer.
+
+ExternalName
+Maps service to an external DNS.
+
+ReplicaSet
+What is ReplicaSet?
+ReplicaSet ensures a specified number of Pods are always running.
+
+Example:
+replicas: 3
+If one Pod fails, ReplicaSet creates another.
+
+Deployment
+What is Deployment?
+Deployment manages ReplicaSets and Pods.
+
+Features:
+Rolling Updates
+Rollbacks
+Scaling
+Self Healing
+
+Flow:
+Deployment
+     ↓
+ReplicaSet
+     ↓
+Pods
+
+DaemonSet
+What is DaemonSet?
+DaemonSet creates one Pod on every node.
+
+Common Use Cases:
+Monitoring
+Logging
+Security Agents
+Examples:
+Prometheus Node Exporter
+Fluentd
+
+StatefulSet
+What is StatefulSet?
+StatefulSet is used for stateful applications.
+
+Examples:
+MySQL
+PostgreSQL
+MongoDB
+
+Features:
+Stable Hostnames
+Ordered Deployment
+Persistent Storage
+
+ConfigMaps
+What is ConfigMap?
+ConfigMaps store application configuration data.
+
+Examples:
+Application URL
+Environment
+Port
+Update ConfigMap
+
+After update:
+kubectl rollout restart deployment app
+New Pods receive updated values.
+
+Secrets
+What are Secrets?
+Secrets store sensitive information.
+
+Examples:
+Passwords
+Tokens
+Credentials
+Namespaces
+What is Namespace?
+Namespaces provide logical separation inside a cluster.
+
+Example:
+dev
+test
+uat
+prod
+Same resource names can exist in different namespaces.
+
+Resource Quota
+What is ResourceQuota?
+ResourceQuota limits cluster resource consumption.
+
+Controls:
+
+CPU
+Memory
+Pods
+Services
+Secrets
+Example:
+Maximum Pods = 10
+11th Pod remains pending.
+
+RBAC
+What is RBAC?
+RBAC stands for:
+Role Based Access Control
+Used to manage user permissions.
+
+Role & RoleBinding
+Permissions inside a Namespace.
+
+Role
+   ↓
+RoleBinding
+   ↓
+User
+ClusterRole & ClusterRoleBinding
+Permissions across the entire cluster.
+
+Affinity
+What is Affinity?
+Affinity controls where Pods should be scheduled.
+
+Node Affinity
+Schedules Pods on specific nodes.
+
+Required
+Must schedule on specific node.
+
+If unavailable:
+Pod = Pending
+Preferred
+Tries the node first.
+
+If unavailable:
+Can run elsewhere
+Pod Affinity
+Places related Pods together.
+
+Example:
+Frontend + Backend
+Pod Anti-Affinity
+Separates Pods.
+
+Improves availability.
+
+Taints & Tolerations
+Taints
+Restrict Pods from running on a node.
+
+Tolerations
+Allow Pods to run on tainted nodes.
+
+Flow:
+Tainted Node
+      ↓
+Toleration Required
+      ↓
+Pod Created
+
+Volumes & Storage
+EmptyDir
+Temporary storage.
+Data lost when Pod is deleted.
+
+Use Cases:
+Cache
+Logs
+Temporary Data
+
+Persistent Volume (PV)
+Cluster storage resource.
+
+Persistent Volume Claim (PVC)
+Request for storage by developers.
+
+Static Provisioning
+EBS
+ ↓
+PV
+ ↓
+PVC
+ ↓
+Pod
+Dynamic Provisioning
+
+
+PVC
+ ↓
+StorageClass
+ ↓
+PV Created Automatically
+
+Only required storage is allocated.
+
+Helm
+What is Helm?
+Helm is a package manager for Kubernetes.
+A Helm Chart is a collection of Kubernetes YAML files packaged together.
+
+Benefits:
+Reusability
+Consistency
+Simplified Deployments
+Prometheus & Grafana
+Prometheus
+Collects metrics from Kubernetes.
+
+Examples:
+CPU Usage
+Memory Usage
+Pod Status
+Grafana
+Visualizes Prometheus metrics through dashboards.
+
+Probes
+Liveness Probe
+Checks if application is alive.
+
+If failed:
+Container Restarted
+Readiness Probe
+Checks if application can receive traffic.
+
+If failed:
+Traffic Stopped
+No Restart
+ 
+Startup Probe
+Used for slow-starting applications.
+Prevents unnecessary restarts.
+
+Jobs
+What is a Job?
+Runs a task once and ensures completion.
+
+Example:
+Database Backup
+
+CronJobs
+What is CronJob?
+Schedules Jobs.
+
+Example:
+Nightly Backup
+Ingress
+
+What is Ingress?
+Ingress exposes multiple services through a single entry point.
+
+Routing Based On:
+Hostname
+URL Path
+
+Example:
+example.com/app1
+example.com/app2
+Network Policies
+
+What are Network Policies?
+Network Policies control communication between Pods.
+Used for security and traffic restrictions.
+
+Argo CD
+What is Argo CD?
+Argo CD is a GitOps Continuous Delivery tool for Kubernetes.
+Git is considered the single source of truth.
+
+Flow:
+GitHub
+    ↓
+Argo CD
+    ↓
+Kubernetes
+
+Important Point
+Never make permanent changes directly in the cluster.
+Update manifests in GitHub.
+Argo CD automatically syncs them to Kubernetes.
+
+Deployment Strategies
+Rolling Update
+Default strategy.
+Gradually replaces old Pods with new Pods.
+No downtime.
+
+Recreate
+Deletes old Pods first.
+Creates new Pods later.
+Causes downtime.
+
+Blue-Green
+Two environments:
+Blue  → Current Version
+Green → New Version
+Traffic switches after testing.
+
+Canary
+Releases new version to a small percentage of users first.
+
+Example:
+90% → v1
+10% → v2
+Traffic gradually shifts to new version.
+
+HPA (Horizontal Pod Autoscaler)
+What is HPA?
+Automatically increases or decreases Pods based on usage.
+
+Example:
+CPU Usage High
+      ↓
+New Pods Created
+
+Types of Scaling:
+
+Horizontal Scaling
+Pod Count Increases
+Recommended.
+
+Vertical Scaling
+CPU/Memory Increases
+May cause downtime.
+
+Important Interview Questions
+What is Kubernetes?
+A container orchestration platform used to manage containerized applications.
+
+Difference Between Pod and Container?
+- Container runs application.
+- Pod contains one or more containers.
+
+Difference Between ReplicaSet and Deployment?
+- ReplicaSet manages Pod count.
+- Deployment manages ReplicaSets and provides updates and rollbacks.
+
+Difference Between ConfigMap and Secret?
+- ConfigMap stores normal configuration.
+- Secret stores sensitive information.
+
+What is ETCD?
+Kubernetes database storing cluster state.
+
+What is Helm?
+Package manager for Kubernetes.
+
+What is Argo CD?
+A GitOps Continuous Delivery tool that synchronizes Kubernetes resources with Git repositories.
+
+What is HPA?
+Horizontal Pod Autoscaler automatically scales Pods based on resource usage.
