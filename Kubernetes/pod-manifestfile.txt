@@ -1,0 +1,37 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-2
+spec:
+  containers:
+    - name: app-cont
+      image: shaikmustafa/dm
+      ports:
+        - containerPort: 80
+
+
+
+commands:
+ 1  yum install docker -y && systemctl start docker && systemctl enable docker
+    2  curl -LO https://github.com/kubernetes/minikube/releases/latest/download/minikube-linux-amd64
+    3  sudo install minikube-linux-amd64 /usr/local/bin/minikube && rm minikube-linux-amd64
+    4  minikube version
+    5  minikube start --driver=docker --force
+    6  minikube status
+    7     curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+    8  ll
+    9  chmod +x kubectl 
+   10  ll
+   11  mv kubectl /usr/local/bin/
+   12  kubectl version
+   13  kubectl run mypod --image nginx
+   14  kubectl get pods
+   15  kubectl get po
+   16  kubectl run pod-1 --image=httpd
+   17  kubectl get po
+   18  vim pod.yml
+   19  kubectl api-resources
+   20  kubectl api-resources | grep -i pod
+   21  vim pod.yml 
+   22  kubectl delete pod --all

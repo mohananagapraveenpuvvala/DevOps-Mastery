@@ -1,0 +1,85 @@
+IMORTANT NOTE : please delete the cluster after your practice
+here are the commands to delete the cluster:
+
+export KOPS_STATE_STORE=<bucket-name>
+kops get cluster
+kops delete cluster --name <cluster-name> --yes
+
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: pod-2
+  labels:
+    app: swiggy
+    env: dev
+spec:
+  containers:
+    - name: app-cont
+      image: shaikmustafa/dm
+      ports:
+        - containerPort: 80
+
+
+curl -Lo kops https://github.com/kubernetes/kops/releases/download/$(curl -s https://api.github.com/repos/kubernetes/kops/releases/latest | grep tag_name | cut -d '"' -f 4)/kops-linux-amd64
+chmod +x kops
+sudo mv kops /usr/local/bin/kops
+kops version
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+chmod +x kubectl 
+mv kubectl /usr/local/bin/
+kubectl version
+aws s3 ls
+export KOPS_STATE_STORE=s3://mustafa-kops777
+history
+kops create cluster --name mustafa.k8s.local --zones us-east-1a,us-east-1b --master-count 1 --master-size c7i-flex.large --master-volume-size 30 --node-count 2 --node-size t3.micro --node-volume-size 20 --image=ami-0b6d9d3d33ba97d99
+kops update cluster --name mustafa.k8s.local --yes --admin
+kubectl get nodes
+kubectl get node
+kubectl get no
+kubectl run pod-1 --image=nginx
+kubectl get po
+vim pod.yml
+kubectl create -f pod.yml 
+kubectl get po
+kubectl get po -o wide
+kubectl describe pod pod-2
+kubectl get pod
+kubectl delete pod pod-1
+vim pod.yml 
+kubectl create -f pod.yml 
+kubectl get po
+kubectl describe pod pod-1
+kubectl get po
+kubectl get po --show-labels
+vim pod.yml 
+kubectl create -f pod.yml 
+kubectl get po --show-labels
+kubectl label pod pod-2 app=zomato,env=dev,client=flm
+kubectl label pod pod-2 app=zomato env=dev client=flm
+kubectl get po --show-labels
+kubectl get po -l app=swiggy
+kubectl get po -l env=test
+kubectl get po -l client=flm
+kubectl get po -l client!=flm
+kubectl get po --show-labels
+kubectl get po
+kubectl label pod pod-2 client=-
+kubectl label pod pod-2 client-
+kubectl get po
+kubectl get po --show-labels
+kubectl label pod pod-1 app-
+kubectl get po --show-labels
+kubectl label pod pod-1 app=uber
+kubectl get po --show-labels
+kubectl label pod pod-1 app- client- env-
+kubectl get po --show-labels
+kubectl get po -l app=swiggy,zomato
+kubectl get po -l 'app in (swiggy,zomato)'
+kubectl get po --show-labels
+kubectl get po -l 'app in (swiggy)'
+kubectl get po -l 'app in (zomato)'
+export KOPS_STATE_STORE=s3://mustafa-kops777
+kops get cluster
+kops delete cluster --name mustafa.k8s.local --yes
+history
