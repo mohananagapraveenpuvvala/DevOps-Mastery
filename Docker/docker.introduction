@@ -1,0 +1,335 @@
+Docker
+What is Docker?
+Docker is a containerization platform used to package an application along with its dependencies into a container.
+
+Containers help applications run consistently across different environments.
+
+Why Docker?
+Before Docker, applications failed due to:
+
+Different Operating Systems
+Missing Dependencies
+Different Library Versions
+Environment Variables
+Docker solves the "It works on my machine" problem.
+
+Monolithic vs Microservices
+Monolithic
+All services run in a single server.
+
+Application
+Database
+Authentication
+Payment
+If one service fails, the entire application may be affected.
+
+Microservices
+Each service runs independently.
+
+User Service
+Payment Service
+Order Service
+Database
+If one service fails, other services continue to work.
+
+What is Containerization?
+Containerization is the process of packaging an application along with all its dependencies into a container.
+
+Application
++ Dependencies
++ Libraries
+= Docker Image
+The image can run anywhere Docker is installed.
+
+Docker Architecture:
+Dockerfile
+     ↓
+Docker Image
+     ↓
+Docker Container
+Dockerfile
+Contains instructions to build an image.
+
+Image
+A read-only template used to create containers.
+
+Container
+A running instance of an image.
+
+Dockerfile Instructions
+FROM
+Defines the base image.
+
+Example:
+FROM nginx
+COPY
+Copies files from host to container.
+
+Example:
+COPY . .
+ADD
+Copies files and supports URLs.
+
+Example:
+ADD https://example.com/file.zip .
+WORKDIR
+Sets the default working directory.
+
+Example:
+WORKDIR /app
+RUN
+Executes commands while building the image.
+
+Example:
+RUN yum install git -y
+CMD
+Executes commands when the container starts.
+
+Example:
+CMD ["nginx","-g","daemon off;"]
+Only the last CMD is executed.
+
+ENTRYPOINT
+Defines a fixed command for the container.
+
+Example:
+ENTRYPOINT ["python"]
+EXPOSE
+Documents the container port.
+
+Example:
+EXPOSE 80
+LABEL
+Adds metadata to the image.
+
+Example:
+LABEL app="nginx"
+MAINTAINER
+Specifies image author.
+
+Example:
+MAINTAINER Praveen
+ 
+Important Docker Commands:
+Build Image
+docker build -t myimage .
+
+List Images
+docker images
+
+Run Container
+docker run -itd --name cont1 myimage
+
+List Containers
+docker ps
+
+Enter Container
+docker exec -it cont1 bash
+
+View Logs
+docker logs cont1
+
+Delete Container
+docker rm cont1
+
+Delete Image
+docker rmi myimage
+
+Inspect Image
+docker image inspect myimage
+
+Docker for Python Application:
+FROM python
+EXPOSE 8000
+WORKDIR /myfile
+COPY requirements.txt .
+RUN pip install -r requirements.txt 
+COPY . .
+CMD ["python","app.py"]
+
+Docker for NodeJS Application:
+FROM node
+EXPOSE 8000
+WORKDIR /myfile
+COPY package.json .
+RUN npm install
+COPY . .
+CMD ["node","index.js"]
+
+Docker for MySQL:
+FROM mysql:8.0
+EXPOSE 3306 
+COPY init.sql /docker-entrypoint-initdb.d
+ENV MYSQL_ROOT_PASSWORD=admin123
+
+Docker Volumes
+What is a Volume?
+Docker Volumes provide persistent storage for containers.
+Even if a container is deleted, data remains safe.
+
+Create Volume:
+docker volume create vol1
+View Volumes
+
+docker volume ls
+Inspect Volume
+
+docker volume inspect vol1
+Attach Volume
+
+docker run -itd --mount src=vol1,destination=/data ubuntu
+Real-Time Example
+MySQL data should be stored in a volume so data is not lost when containers are deleted.
+
+Docker Networks
+What is a Docker Network?
+Docker Network allows containers to communicate with each other.
+
+Create Network:
+docker network create mynet
+List Networks
+
+docker network ls
+Connect Container
+
+docker network connect mynet cont1
+Real-Time Example
+Application Container ↔ Database Container
+
+Docker Compose
+What is Docker Compose?
+Docker Compose is used to manage multiple containers as a single application.
+
+Example
+Application
+Database
+Redis
+ 
+All can be managed using a single compose file.
+Important Commands
+Start
+docker-compose up -d
+Stop
+docker-compose stop
+Delete
+docker-compose down
+View Containers
+docker-compose ps
+Docker Swarm
+
+What is Docker Swarm?
+Docker Swarm is Docker's native container orchestration platform.
+It allows containers to run on multiple servers.
+
+Initialize Swarm
+docker swarm init
+List Nodes
+docker node ls
+Create Service
+docker service create --name app nginx
+Scale Service
+docker service scale app=3
+Docker Stack
+
+What is Docker Stack?
+Docker Stack combines:
+
+Docker Compose
++
+Docker Swarm
+Used to deploy multiple services on multiple servers.
+
+ECR & ECS:
+Amazon ECR
+Elastic Container Registry.
+Used to store Docker images.
+DockerHub Alternative in AWS
+
+Amazon ECS
+Elastic Container Service.
+Used to run containers on AWS.
+
+Docker Containers
+     ↓
+Amazon ECS
+
+Trivy
+What is Trivy?
+Trivy is a container security scanner.
+
+Used to identify:
+Vulnerabilities
+Misconfigurations
+Security Issues
+Scan Image
+trivy image myimage
+Production Grade Dockerfiles
+Why Optimize Images?
+
+Large images:
+Consume more storage
+Slow downloads
+Increase deployment time
+Best Practice
+
+Use lightweight images:
+FROM nginx:alpine
+Alpine images reduce image size significantly.
+
+Multi-Stage Builds
+What is Multi-Stage Build?
+A technique that uses multiple build stages to reduce final image size.
+
+Benefits
+Smaller Image Size
+Better Security
+Faster Deployments
+Real-Time Example
+
+Compile Java application in one stage and copy only JAR file to final image.
+
+Docker Best Practices:
+Use supported base images.
+Prefer Alpine or Slim images.
+Use Multi-Stage Builds.
+Avoid running containers as root.
+Do not store secrets in Dockerfiles.
+Use .dockerignore.
+Pin dependency versions.
+Install only required packages.
+Avoid latest tag in production.
+Scan images using Trivy.
+Common Troubleshooting
+Container Exited Immediately
+
+Check logs:
+docker logs container-name
+Permission Issues in Jenkins
+chmod 777 /var/run/docker.sock
+Port Already In Use
+
+Check running containers:
+docker ps
+
+Important Interview Questions
+What is Docker?
+Docker is a containerization platform used to package applications with their dependencies.
+
+Difference Between Image and Container?
+Image → Blueprint
+Container → Running instance of an image
+
+What is a Docker Volume?
+A persistent storage mechanism used to retain data beyond container lifecycle.
+
+What is Docker Compose?
+A tool used to manage multiple containers using a single YAML file.
+
+What is Docker Swarm?
+Docker's native orchestration tool used for managing containers across multiple servers.
+
+Why do we use Multi-Stage Builds?
+To reduce image size and improve security.
+
+What is Trivy?
+A vulnerability scanner used to scan Docker images for security issues.
